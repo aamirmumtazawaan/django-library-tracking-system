@@ -1,6 +1,8 @@
-from rest_framework import serializers
-from .models import Author, Book, Member, Loan
 from django.contrib.auth.models import User
+from rest_framework import serializers
+
+from .models import Author, Book, Loan, Member
+
 
 class AuthorSerializer(serializers.ModelSerializer):
     class Meta:
@@ -9,8 +11,8 @@ class AuthorSerializer(serializers.ModelSerializer):
 
 class BookSerializer(serializers.ModelSerializer):
     author = AuthorSerializer(read_only=True)
-    author_id = serializers.PrimaryKeyRelatedField(
-        queryset=Author.objects.all(), source='author', write_only=True
+    author_id = serializers.IntegerField(
+        source='author.id', write_only=True
     )
 
     class Meta:
@@ -44,4 +46,4 @@ class LoanSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Loan
-        fields = ['id', 'book', 'book_id', 'member', 'member_id', 'loan_date', 'return_date', 'is_returned']
+        fields = ['id', 'book', 'book_id', 'member', 'member_id', 'loan_date', 'return_date', 'is_returned',"due_date"]
